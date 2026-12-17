@@ -1,0 +1,150 @@
+🛠️ AI GRIEVANCE REDRESSAL SYSTEM - SETUP GUIDE
+==============================================
+
+This guide walks you through setting up the full project (frontend + backend + AI agents) from scratch.
+
+📁 Folder Structure:
+--------------------
+ai-grievance-system/
+│
+├── web-frontend/            # React.js frontend
+├── node-backend/             # Express.js backend server
+├── ml-backend  ──agent1/              # Agent 1: Claim Extractor (Flask)
+├──             ──agent2/              # Agent 2: Legal Classifier (Flask)
+├──             ──agent3/              # Agent 3: IO Report Evaluator (Flask) [optional]
+├──             ──agent4/              # Agent 4: Evidence Checklist Generator (Flask)
+├──             ──.env                 # API keys (OpenAI or OpenRouter) - not committed
+├── README.md                 # Short description
+└── run.txt      # 💡 You're here!
+
+
+==============================================
+⚙️  SYSTEM REQUIREMENTS
+==============================================
+
+- Node.js (v18+ recommended)
+- Python 3.8+
+- pip (Python package installer)
+- Git
+- Internet connection (for OpenRouter/OpenAI API calls)
+
+==============================================
+🚀 STEP-BY-STEP INSTRUCTIONS
+==============================================
+
+──────────────────────────────────────────────
+1️⃣ CLONE THE REPO
+──────────────────────────────────────────────
+Open terminal and run:
+
+    git clone https://github.com/YOUR_USERNAME/ai-grievance-system.git
+    cd ai-grievance-system
+
+──────────────────────────────────────────────
+2️⃣ INSTALL BACKEND (Express)
+──────────────────────────────────────────────
+    cd backend
+    npm install
+
+    # Run backend
+    npm start
+
+    # OR using nodemon (if installed)
+    nodemon server.js
+
+🛑 Make sure the backend runs on PORT 5000 (check .env or server.js)
+
+──────────────────────────────────────────────
+3️⃣ INSTALL FRONTEND (React)
+──────────────────────────────────────────────
+    cd ../frontend
+    npm install
+
+    # Run React App
+    npm start
+
+🌐 This will run frontend on http://localhost:3000
+
+──────────────────────────────────────────────
+4️⃣ SETUP PYTHON ENVIRONMENT FOR AI AGENTS
+──────────────────────────────────────────────
+
+Do this in each agent folder (agent1, agent2, agent3, agent4):
+
+Example for Agent 1:
+
+    cd ../agent1
+    python -m venv venv
+    source venv/bin/activate     # For Linux/Mac
+    venv\Scripts\activate.bat    # For Windows
+
+    pip install -r requirements.txt
+
+    # Create .env file and add:
+    OPENROUTER_API_KEY=your_key_here
+
+    # Run the agent
+    python app.py
+
+Repeat similar steps for agent2, agent3 (optional), agent4
+
+🛑 Make sure:
+- agent1 runs on port 6001
+- agent2 on 6002
+- agent3 on 6003 (optional)
+- agent4 on 6004
+
+──────────────────────────────────────────────
+5️⃣ SETUP ENV VARIABLES
+──────────────────────────────────────────────
+
+In each agent folder, create a `.env` file and paste:
+
+    OPENROUTER_API_KEY=your_api_key_here
+
+(You can use OpenAI or OpenRouter, update the code accordingly)
+
+For Node.js backend, you can also create `.env` if needed.
+
+──────────────────────────────────────────────
+6️⃣ RUN EVERYTHING TOGETHER
+──────────────────────────────────────────────
+
+- Start all Flask agents: `python app.py` inside each agent folder
+- Start backend: `cd backend && npm start`
+- Start frontend: `cd frontend && npm start`
+
+Test on: http://localhost:3000
+
+──────────────────────────────────────────────
+📦 Optional: Install Global Tools
+──────────────────────────────────────────────
+
+- `npm install -g nodemon`       # Auto-restart server
+- `pip install python-dotenv`    # Handles .env in agents
+
+──────────────────────────────────────────────
+✅ CHECKLIST BEFORE SUBMITTING
+──────────────────────────────────────────────
+- [ ] All agents are running on correct ports
+- [ ] Backend connected to agents via `aiRoutes.js`
+- [ ] .env files are NOT committed
+- [ ] Frontend connects to backend on port 5000
+- [ ] React UI loads and works at localhost:3000
+
+──────────────────────────────────────────────
+💡 DEPLOYMENT OPTIONS
+──────────────────────────────────────────────
+- Frontend: [Vercel](https://vercel.com)
+- Backend & Agents: [Render](https://render.com) (Free Tier)
+
+──────────────────────────────────────────────
+📞 NEED HELP?
+──────────────────────────────────────────────
+Make sure:
+- API keys are valid
+- Ports are not blocked
+- Run from terminal inside each correct folder
+
+You can also contact the team lead or mentor.
+
